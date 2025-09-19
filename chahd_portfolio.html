@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chahd El Bachiri - Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #ff0000;
+            --dark-red: #cc0000;
+            --black: #000000;
+            --dark-grey: #1a1a1a;
+            --grey: #333333;
+            --light-grey: #666666;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-grey) 100%);
+            color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 2px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-red);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 0, 0, 0.08) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInUp 1s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-grey);
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            animation: slideInUp 1s ease 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background: var(--dark-grey);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--grey);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 5rem 0;
+            background: var(--black);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .skill-category {
+            background: var(--dark-grey);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--primary-red);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--grey);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            border-radius: 4px;
+            transition: width 2s ease;
+            width: 0;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 5rem 0;
+            background: var(--dark-grey);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .project-card {
+            background: var(--grey);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--dark-grey) 0%, var(--black) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-red);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-red);
+        }
+
+        .project-description {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: var(--black);
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .form-input {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: var(--dark-grey);
+            color: var(--white);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        textarea.form-input {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Game Section */
+        .game {
+            padding: 5rem 0;
+            background: var(--black);
+        }
+
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            width: 600px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--dark-grey);
+            border-radius: 10px;
+            border: 2px solid var(--primary-red);
+        }
+
+        .score-display {
+            display: flex;
+            gap: 2rem;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .game-status {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        #gameCanvas {
+            border: 3px solid var(--primary-red);
+            border-radius: 10px;
+            background: var(--dark-grey);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .game-controls .btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .game-instructions {
+            text-align: center;
+            color: var(--light-grey);
+            font-size: 0.9rem;
+            background: var(--grey);
+            padding: 1rem;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-grey);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--grey);
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            
+            .game-info {
+                width: 90%;
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            #gameCanvas {
+                width: 90%;
+                max-width: 600px;
+                height: auto;
+            }
+            
+            .game-controls {
+                width: 90%;
+            }
+            
+            .game-instructions {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Chahd</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#game">Game</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <section class="hero" id="home">
+        <div class="floating-element"><i class="fas fa-code fa-3x"></i></div>
+        <div class="floating-element"><i class="fas fa-laptop-code fa-3x"></i></div>
+        <div class="floating-element"><i class="fas fa-database fa-3x"></i></div>
+        
+        <div class="hero-content">
+            <h1>Chahd El Bachiri</h1>
+            <p class="subtitle">Application Development Student</p>
+            <p class="hero-description">
+                Passionate first-year student from Morocco, learning to code and building my future one line at a time. 
+                Fascinated by technology's endless possibilities and always eager to learn new things.
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="about animate-on-scroll" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Hello! I'm Chahd El Bachiri, a dedicated first-year Application Development student based in Morocco. My journey into the world of programming has just begun, but my passion for technology and innovation drives me every day.</p>
+                    <p>I love combining creativity with code, and I'm always curious about new technologies and trends. When I'm not coding, you can find me listening to music, gaming, or enjoying a good cup of tea while planning my next project.</p>
+                    <p>My goal is to master the fundamentals of programming and build meaningful applications that can make a difference. I believe in continuous learning and growing one step at a time.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1st</div>
+                        <div>Year Student</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div>Technologies Learning</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div>Passion</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">∞</div>
+                        <div>Curiosity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="skills animate-on-scroll" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <div class="skill-item">
+                        <span>C</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>C#</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>Python</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="65%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-globe"></i> Web Development</h3>
+                    <div class="skill-item">
+                        <span>HTML5</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>CSS3</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Tools & Software</h3>
+                    <div class="skill-item">
+                        <span>VS Code</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>MySQL</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="60%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span>Photoshop</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects animate-on-scroll" id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;">
+                <!-- Project Visual Section -->
+                <div style="flex: 1; max-width: 500px; padding: 2rem; background: var(--dark-grey); border-radius: 20px; border: 2px solid var(--primary-red);">
+                    <h3 style="color: var(--primary-red); margin-bottom: 1.5rem; font-size: 1.8rem; text-align: center;">
+                        <i class="fas fa-code"></i> Code Structure
+                    </h3>
+                    
+                    <!-- Code Preview -->
+                    <div style="background: var(--black); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid var(--primary-red);">
+                        <div style="color: var(--light-grey); font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.6;">
+                            <div style="color: var(--primary-red); margin-bottom: 1rem;">// main.c - Point d'entrée</div>
+                            <div>#include "fonctions.h"</div>
+                            <div>#include "structs.h"</div>
+                            <div style="margin-top: 0.5rem;">int main() {</div>
+                            <div style="margin-left: 1rem;">// Menu principal</div>
+                            <div style="margin-left: 1rem;">afficher_menu();</div>
+                            <div style="margin-left: 1rem;">gerer_choix();</div>
+                            <div>}</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Stats -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: var(--grey); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="color: var(--primary-red); font-size: 1.5rem; font-weight: bold;">6</div>
+                            <div style="color: var(--white); font-size: 0.9rem;">Fichiers</div>
+                        </div>
+                        <div style="background: var(--grey); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="color: var(--primary-red); font-size: 1.5rem; font-weight: bold;">500+</div>
+                            <div style="color: var(--white); font-size: 0.9rem;">Lignes de code</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Features List -->
+                    <div style="background: var(--grey); padding: 1.5rem; border-radius: 10px;">
+                        <h4 style="color: var(--primary-red); margin-bottom: 1rem;">
+                            <i class="fas fa-cogs"></i> Fonctionnalités principales
+                        </h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.9rem;">
+                            <div style="color: var(--white);">✓ CRUD Complet</div>
+                            <div style="color: var(--white);">✓ Calcul automatique</div>
+                            <div style="color: var(--white);">✓ Système de mentions</div>
+                            <div style="color: var(--white);">✓ Recherche avancée</div>
+                            <div style="color: var(--white);">✓ Sauvegarde auto</div>
+                            <div style="color: var(--white);">✓ Interface intuitive</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card" style="max-width: 400px; flex: 1;">
+                    <div class="project-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">GESTION-ETUDIANTS</h3>
+                        <p class="project-description">
+                            Un système de gestion d'étudiants développé en C par Yassin & Chahd.<br><br>
+                            <strong> Description:</strong><br>
+                            GESTION-ETUDIANTS est une application console permettant de gérer une liste d'étudiants avec leurs notes, moyennes et mentions. Le système offre une interface utilisateur intuitive pour ajouter, modifier, rechercher et afficher les informations des étudiants.<br><br>
+                            
+                            <strong>Fonctionnalités:</strong><br>
+                            • Gestion des étudiants : Ajout, modification et suppression d'étudiants<br>
+                            • Gestion des notes : Saisie et calcul automatique des moyennes<br>
+                            • Système de mentions : Attribution automatique des mentions selon la moyenne<br>
+                            • Recherche : Recherche d'étudiants par nom<br>
+                            • Persistance des données : Sauvegarde et chargement automatique des données<br>
+                            • Interface utilisateur : Menu interactif et convivial<br><br>
+                            
+                            <strong> Structure du projet:</strong><br>
+                            GESTION-ETUDIANTS/<br>
+                            ├── main.c          # Point d'entrée du programme<br>
+                            ├── fonctions.c     # Implémentation des fonctions<br>
+                            ├── fonctions.h     # Déclarations des fonctions<br>
+                            ├── structs.h       # Définitions des structures de données<br>
+                            ├── Makefile        # Fichier de compilation<br>
+                            └── README.md       # Documentation du projet<br><br>
+                            
+                            <strong>Version :</strong> 1.1<br>
+                            <strong>Dernière mise à jour :</strong> 2024
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">C</span>
+                            <span class="tech-tag">Console App</span>
+                            <span class="tech-tag">Data Management</span>
+                            <span class="tech-tag">File I/O</span>
+                            <span class="tech-tag">Makefile</span>
+                        </div>
+                        <div style="margin-top: 1.5rem; text-align: center;">
+                            <a href="https://github.com/yasohm/miniproject-GESTION-ETUDIANTS.git" target="_blank" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                                <i class="fab fa-github"></i>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Description Sidebar -->
+                <div style="flex: 1; max-width: 500px; padding: 2rem; background: var(--grey); border-radius: 20px; border-left: 4px solid var(--primary-red);">
+                    <h3 style="color: var(--primary-red); margin-bottom: 1.5rem; font-size: 1.8rem;">
+                        <i class="fas fa-info-circle"></i> À propos du projet
+                    </h3>
+                    <div style="line-height: 1.8; color: var(--white);">
+                        <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                            <strong>GESTION-ETUDIANTS</strong> est un projet développé en collaboration avec Yassin, 
+                            démontrant nos compétences en programmation C et en gestion de données.
+                        </p>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="color: var(--primary-red); margin-bottom: 0.8rem;">
+                                <i class="fas fa-star"></i> Points forts
+                            </h4>
+                            <ul style="margin-left: 1rem;">
+                                <li>Interface console intuitive</li>
+                                <li>Gestion complète des données étudiants</li>
+                                <li>Système de calcul automatique des moyennes</li>
+                                <li>Persistance des données avec fichiers</li>
+                                <li>Code modulaire et bien structuré</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="color: var(--primary-red); margin-bottom: 0.8rem;">
+                                <i class="fas fa-code"></i> Technologies utilisées
+                            </h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span style="background: var(--primary-red); color: var(--white); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">C Programming</span>
+                                <span style="background: var(--primary-red); color: var(--white); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">File I/O</span>
+                                <span style="background: var(--primary-red); color: var(--white); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Data Structures</span>
+                                <span style="background: var(--primary-red); color: var(--white); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.9rem;">Makefile</span>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--dark-grey); padding: 1rem; border-radius: 10px; border-left: 3px solid var(--primary-red);">
+                            <p style="margin: 0; font-style: italic; color: var(--light-grey);">
+                                <i class="fas fa-quote-left"></i> 
+                                Ce projet représente notre première collaboration significative en programmation C, 
+                                combinant nos connaissances pour créer une application fonctionnelle et bien documentée.
+                                <i class="fas fa-quote-right"></i>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="game animate-on-scroll" id="game">
+        <div class="container">
+            <h2 class="section-title">Donkey Kong Game</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--light-grey);">
+                Help Mario climb the ladders and avoid the barrels! Use arrow keys to move and jump.
+            </p>
+            <div class="game-container">
+                <div class="game-info">
+                    <div class="score-display">
+                        <span>Score: <span id="score">0</span></span>
+                        <span>Lives: <span id="lives">3</span></span>
+                        <span>Level: <span id="level">1</span></span>
+                    </div>
+                    <div class="game-status" id="gameStatus">Press SPACE to start!</div>
+                </div>
+                <canvas id="gameCanvas" width="600" height="400"></canvas>
+                <div class="game-controls">
+                    <button class="btn btn-primary" onclick="startGame()">Start Game</button>
+                    <button class="btn btn-secondary" onclick="pauseGame()">Pause</button>
+                    <button class="btn btn-secondary" onclick="resetGame()">Reset</button>
+                </div>
+                <div class="game-instructions">
+                    <p><strong>Controls:</strong> ← → Move | ↑ Climb Ladder | Space Jump</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact animate-on-scroll" id="contact">
+        <div class="contact-content">
+            <h2 class="section-title">Let's Connect</h2>
+            <p>I'm always excited to connect with fellow developers, students, and anyone interested in technology. Feel free to reach out!</p>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Your Name" required>
+                    <input type="email" class="form-input" placeholder="Your Email" required>
+                </div>
+                <input type="text" class="form-input" placeholder="Subject" required>
+                <textarea class="form-input" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+
+            <div class="social-links">
+                <a href="mailto:chahdelbachiri@gmail.com" class="social-link">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://linkedin.com/in/chahd-el-bachiri" class="social-link">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/chahdelbachiri" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Chahd El Bachiri.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    
+                    // Animate skill bars when skills section is visible
+                    if (entry.target.classList.contains('skills')) {
+                        setTimeout(() => {
+                            const skillBars = entry.target.querySelectorAll('.skill-progress');
+                            skillBars.forEach(bar => {
+                                const width = bar.getAttribute('data-width');
+                                bar.style.width = width;
+                            });
+                        }, 500);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation and success message
+            const inputs = this.querySelectorAll('.form-input');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = 'var(--primary-red)';
+                } else {
+                    input.style.borderColor = 'transparent';
+                }
+            });
+            
+            if (isValid) {
+                // Simulate form submission
+                const submitBtn = this.querySelector('.btn-primary');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Sending...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.textContent = 'Message Sent!';
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        this.reset();
+                    }, 2000);
+                }, 1500);
+            }
+        });
+
+        // Add some dynamic effects
+        setInterval(() => {
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach(element => {
+                element.style.animationDuration = Math.random() * 4 + 4 + 's';
+            });
+        }, 5000);
+
+        // Snake Game
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreElement = document.getElementById('score');
+        const livesElement = document.getElementById('lives');
+        const levelElement = document.getElementById('level');
+        const gameStatusElement = document.getElementById('gameStatus');
+
+        // Game variables
+        let gameRunning = false;
+        let gamePaused = false;
+        let score = 0;
+        let lives = 3;
+        let level = 1;
+
+        // Player object
+        let player = {
+            x: 50,
+            y: 340,
+            width: 20,
+            height: 25,
+            velocityX: 0,
+            velocityY: 0,
+            onGround: false,
+            onLadder: false,
+            color: '#ff0000'
+        };
+
+        // Platforms
+        let platforms = [
+            // Ground level
+            { x: 0, y: 360, width: 600, height: 40 },
+            // Level 1
+            { x: 0, y: 280, width: 100, height: 20 },
+            { x: 150, y: 280, width: 300, height: 20 },
+            { x: 500, y: 280, width: 100, height: 20 },
+            // Level 2
+            { x: 0, y: 200, width: 150, height: 20 },
+            { x: 200, y: 200, width: 200, height: 20 },
+            { x: 450, y: 200, width: 150, height: 20 },
+            // Level 3
+            { x: 0, y: 120, width: 100, height: 20 },
+            { x: 150, y: 120, width: 300, height: 20 },
+            { x: 500, y: 120, width: 100, height: 20 },
+            // Top level
+            { x: 200, y: 40, width: 200, height: 20 }
+        ];
+
+        // Ladders
+        let ladders = [
+            { x: 120, y: 280, width: 15, height: 80 },
+            { x: 480, y: 280, width: 15, height: 80 },
+            { x: 170, y: 200, width: 15, height: 80 },
+            { x: 420, y: 200, width: 15, height: 80 },
+            { x: 120, y: 120, width: 15, height: 80 },
+            { x: 480, y: 120, width: 15, height: 80 },
+            { x: 280, y: 40, width: 15, height: 80 }
+        ];
+
+        // Barrels
+        let barrels = [];
+        let barrelSpawnTimer = 0;
+
+        // Princess (goal)
+        let princess = { x: 290, y: 10, width: 20, height: 30 };
+
+        // Donkey Kong
+        let donkeyKong = { x: 250, y: 10, width: 40, height: 30 };
+
+        function drawPlayer() {
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.width, player.height);
+            
+            // Draw simple face
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(player.x + 5, player.y + 5, 3, 3);
+            ctx.fillRect(player.x + 12, player.y + 5, 3, 3);
+        }
+
+        function drawPlatforms() {
+            ctx.fillStyle = '#8B4513';
+            platforms.forEach(platform => {
+                ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+            });
+        }
+
+        function drawLadders() {
+            ctx.fillStyle = '#DAA520';
+            ladders.forEach(ladder => {
+                for (let i = 0; i < ladder.height; i += 10) {
+                    ctx.fillRect(ladder.x, ladder.y + i, 5, 8);
+                    ctx.fillRect(ladder.x + 10, ladder.y + i, 5, 8);
+                    ctx.fillRect(ladder.x, ladder.y + i + 4, 15, 2);
+                }
+            });
+        }
+
+        function drawBarrels() {
+            ctx.fillStyle = '#8B4513';
+            barrels.forEach(barrel => {
+                ctx.fillRect(barrel.x, barrel.y, barrel.width, barrel.height);
+                ctx.fillStyle = '#654321';
+                ctx.fillRect(barrel.x + 2, barrel.y + 2, barrel.width - 4, 3);
+                ctx.fillRect(barrel.x + 2, barrel.y + barrel.height - 5, barrel.width - 4, 3);
+                ctx.fillStyle = '#8B4513';
+            });
+        }
+
+        function drawPrincess() {
+            ctx.fillStyle = '#FFB6C1';
+            ctx.fillRect(princess.x, princess.y, princess.width, princess.height);
+            ctx.fillStyle = '#FF1493';
+            ctx.fillRect(princess.x + 5, princess.y, 10, 15);
+        }
+
+        function drawDonkeyKong() {
+            ctx.fillStyle = '#654321';
+            ctx.fillRect(donkeyKong.x, donkeyKong.y, donkeyKong.width, donkeyKong.height);
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(donkeyKong.x + 5, donkeyKong.y + 5, 10, 8);
+            ctx.fillRect(donkeyKong.x + 25, donkeyKong.y + 5, 10, 8);
+        }
+
+        function drawGame() {
+            // Clear canvas with gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#000033');
+            gradient.addColorStop(1, '#000066');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            drawPlatforms();
+            drawLadders();
+            drawBarrels();
+            drawPlayer();
+            drawPrincess();
+            drawDonkeyKong();
+        }
+
+        function updatePlayer() {
+            // Apply gravity
+            if (!player.onGround && !player.onLadder) {
+                player.velocityY += 0.8;
+            }
+
+            // Horizontal movement
+            player.x += player.velocityX;
+            
+            // Vertical movement
+            if (player.onLadder) {
+                player.y += player.velocityY;
+            } else {
+                player.y += player.velocityY;
+            }
+
+            // Keep player in bounds
+            if (player.x < 0) player.x = 0;
+            if (player.x + player.width > canvas.width) player.x = canvas.width - player.width;
+
+            // Check platform collisions
+            player.onGround = false;
+            platforms.forEach(platform => {
+                if (player.x < platform.x + platform.width &&
+                    player.x + player.width > platform.x &&
+                    player.y + player.height > platform.y &&
+                    player.y + player.height < platform.y + platform.height + 10) {
+                    player.y = platform.y - player.height;
+                    player.velocityY = 0;
+                    player.onGround = true;
+                }
+            });
+
+            // Check ladder collisions
+            player.onLadder = false;
+            ladders.forEach(ladder => {
+                if (player.x + player.width > ladder.x &&
+                    player.x < ladder.x + ladder.width &&
+                    player.y + player.height > ladder.y &&
+                    player.y < ladder.y + ladder.height) {
+                    player.onLadder = true;
+                }
+            });
+
+            // Friction
+            player.velocityX *= 0.8;
+        }
+
+        function spawnBarrel() {
+            barrels.push({
+                x: donkeyKong.x + 20,
+                y: donkeyKong.y + 30,
+                width: 15,
+                height: 15,
+                velocityX: 2,
+                velocityY: 0
+            });
+        }
+
+        function updateBarrels() {
+            barrels.forEach((barrel, index) => {
+                barrel.x += barrel.velocityX;
+                barrel.y += barrel.velocityY;
+
+                // Apply gravity to barrels
+                barrel.velocityY += 0.5;
+
+                // Check platform collisions for barrels
+                platforms.forEach(platform => {
+                    if (barrel.x < platform.x + platform.width &&
+                        barrel.x + barrel.width > platform.x &&
+                        barrel.y + barrel.height > platform.y &&
+                        barrel.y + barrel.height < platform.y + platform.height + 10) {
+                        barrel.y = platform.y - barrel.height;
+                        barrel.velocityY = 0;
+                        
+                        // Random chance to fall off platform
+                        if (Math.random() < 0.3) {
+                            barrel.velocityY = 2;
+                        }
+                    }
+                });
+
+                // Remove barrels that fall off screen
+                if (barrel.y > canvas.height) {
+                    barrels.splice(index, 1);
+                }
+
+                // Check collision with player
+                if (barrel.x < player.x + player.width &&
+                    barrel.x + barrel.width > player.x &&
+                    barrel.y < player.y + player.height &&
+                    barrel.y + barrel.height > player.y) {
+                    lives--;
+                    livesElement.textContent = lives;
+                    barrels.splice(index, 1);
+                    
+                    if (lives <= 0) {
+                        gameOver();
+                    } else {
+                        // Reset player position
+                        player.x = 50;
+                        player.y = 340;
+                        player.velocityX = 0;
+                        player.velocityY = 0;
+                    }
+                }
+            });
+        }
+
+        function checkWin() {
+            if (player.x < princess.x + princess.width &&
+                player.x + player.width > princess.x &&
+                player.y < princess.y + princess.height &&
+                player.y + player.height > princess.y) {
+                score += 1000 * level;
+                level++;
+                scoreElement.textContent = score;
+                levelElement.textContent = level;
+                
+                // Reset player position
+                player.x = 50;
+                player.y = 340;
+                player.velocityX = 0;
+                player.velocityY = 0;
+                
+                // Clear barrels
+                barrels = [];
+                
+                gameStatusElement.textContent = `Level ${level}! Keep going!`;
+            }
+        }
+
+        function gameLoop() {
+            if (!gameRunning || gamePaused) return;
+
+            updatePlayer();
+            updateBarrels();
+            checkWin();
+
+            // Spawn barrels
+            barrelSpawnTimer++;
+            if (barrelSpawnTimer > 120 - (level * 10)) { // Faster spawning at higher levels
+                spawnBarrel();
+                barrelSpawnTimer = 0;
+            }
+
+            drawGame();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function startGame() {
+            gameRunning = true;
+            gamePaused = false;
+            gameStatusElement.textContent = 'Climb to the princess! Avoid the barrels!';
+            gameLoop();
+        }
+
+        function pauseGame() {
+            if (!gameRunning) return;
+            gamePaused = !gamePaused;
+            gameStatusElement.textContent = gamePaused ? 'Game Paused!' : 'Climb to the princess! Avoid the barrels!';
+            if (!gamePaused) gameLoop();
+        }
+
+        function resetGame() {
+            gameRunning = false;
+            gamePaused = false;
+            score = 0;
+            lives = 3;
+            level = 1;
+            scoreElement.textContent = score;
+            livesElement.textContent = lives;
+            levelElement.textContent = level;
+            
+            player.x = 50;
+            player.y = 340;
+            player.velocityX = 0;
+            player.velocityY = 0;
+            
+            barrels = [];
+            barrelSpawnTimer = 0;
+            
+            gameStatusElement.textContent = 'Press SPACE to start!';
+            drawGame();
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            gamePaused = false;
+            gameStatusElement.textContent = 'Game Over! Press SPACE to restart';
+        }
+
+        // Controls
+        const keys = {};
+
+        document.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+
+            if (!gameRunning && e.code === 'Space') {
+                e.preventDefault();
+                startGame();
+                return;
+            }
+
+            if (!gameRunning || gamePaused) return;
+
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (player.onGround) {
+                    player.velocityY = -15;
+                }
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
+
+        function handleInput() {
+            if (!gameRunning || gamePaused) return;
+
+            if (keys['ArrowLeft']) {
+                player.velocityX = -3;
+            }
+            if (keys['ArrowRight']) {
+                player.velocityX = 3;
+            }
+            if (keys['ArrowUp'] && player.onLadder) {
+                player.velocityY = -3;
+            }
+            if (keys['ArrowDown'] && player.onLadder) {
+                player.velocityY = 3;
+            }
+        }
+
+        setInterval(handleInput, 16);
+        
+        // Initial draw
+        drawGame();
+    </script>
+</body>
+</html>
